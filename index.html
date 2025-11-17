@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="vi" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nền tảng giao tiếp và hợp tác số dành cho sinh viên</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.15);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background-color: #3b82f6;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+            left: 0;
+        }
+        
+        .tool-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        
+        .tool-card:hover {
+            border-color: #3b82f6;
+            background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-gradient-to-br from-blue-50 to-white font-sans">
+  <div class="min-h-full flex flex-col"><!-- Header -->
+   <header class="bg-white shadow-sm border-b border-blue-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex justify-between items-center py-4">
+      <div class="flex items-center space-x-3">
+       <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+        </svg>
+       </div>
+       <h1 class="text-xl font-bold text-gray-900">Nền tảng Sinh viên</h1>
+      </div><!-- Mobile menu button --> <button id="mobile-menu-btn" class="md:hidden p-2 rounded-md text-gray-600 hover:text-blue-600 hover:bg-blue-50">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+       </svg></button>
+     </div><!-- Navigation -->
+     <nav class="hidden md:block pb-4">
+      <ul class="flex space-x-8">
+       <li><a href="#home" class="nav-link active text-blue-600 font-medium">Trang chủ</a></li>
+       <li><a href="#tools" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Công cụ hợp tác</a></li>
+       <li><a href="#strategies" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Chiến lược giao tiếp</a></li>
+       <li><a href="#guides" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Hướng dẫn sử dụng</a></li>
+       <li><a href="#community" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Cộng đồng</a></li>
+      </ul>
+     </nav><!-- Mobile Navigation -->
+     <nav id="mobile-menu" class="md:hidden hidden pb-4">
+      <ul class="space-y-2">
+       <li><a href="#home" class="block py-2 text-blue-600 font-medium">Trang chủ</a></li>
+       <li><a href="#tools" class="block py-2 text-gray-700 hover:text-blue-600 font-medium">Công cụ hợp tác</a></li>
+       <li><a href="#strategies" class="block py-2 text-gray-700 hover:text-blue-600 font-medium">Chiến lược giao tiếp</a></li>
+       <li><a href="#guides" class="block py-2 text-gray-700 hover:text-blue-600 font-medium">Hướng dẫn sử dụng</a></li>
+       <li><a href="#community" class="block py-2 text-gray-700 hover:text-blue-600 font-medium">Cộng đồng</a></li>
+      </ul>
+     </nav>
+    </div>
+   </header><!-- Main Content -->
+   <main class="flex-1"><!-- Home Section -->
+    <section id="home" class="section-content py-16 px-4 sm:px-6 lg:px-8">
+     <div class="max-w-4xl mx-auto text-center fade-in">
+      <h2 id="main-title" class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Chào mừng đến với Nền tảng giao tiếp và hợp tác số dành cho sinh viên</h2>
+      <p id="main-description" class="text-xl text-gray-600 mb-8 leading-relaxed">Khám phá các công cụ và chiến lược giúp bạn giao tiếp và làm việc nhóm hiệu quả trong môi trường học tập và công việc trực tuyến.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center"><button onclick="scrollToSection('tools')" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-300 hover-lift"> Khám phá công cụ </button> <button onclick="scrollToSection('strategies')" class="border-2 border-blue-600 text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-600 hover:text-white transition-all duration-300"> Tìm hiểu chiến lược </button>
+      </div>
+     </div>
+    </section><!-- Tools Section -->
+    <section id="tools" class="section-content hidden py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12 fade-in">
+       <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Khám phá các công cụ hợp tác trong môi trường số</h2>
+       <p class="text-lg text-gray-600">Tìm hiểu cách sử dụng các công cụ giao tiếp &amp; làm việc nhóm trực tuyến như Zoom, Slack, Trello và Notion.</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+       <div class="tool-card p-6 rounded-xl hover-lift">
+        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+         <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+         </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-900 mb-2">Google Workspace</h3>
+        <p class="text-gray-600">Làm việc nhóm và chia sẻ tài liệu với Docs, Sheets, Drive và các công cụ khác.</p>
+       </div>
+       <div class="tool-card p-6 rounded-xl hover-lift">
+        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+         <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+         </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-900 mb-2">Slack</h3>
+        <p class="text-gray-600">Quản lý giao tiếp nhóm theo kênh, tổ chức cuộc trò chuyện hiệu quả.</p>
+       </div>
+       <div class="tool-card p-6 rounded-xl hover-lift">
+        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+         <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+         </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-900 mb-2">Zoom &amp; Google Meet</h3>
+        <p class="text-gray-600">Họp trực tuyến và thảo luận nhóm với chất lượng video cao.</p>
+       </div>
+       <div class="tool-card p-6 rounded-xl hover-lift">
+        <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
+         <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+         </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-900 mb-2">Trello</h3>
+        <p class="text-gray-600">Quản lý dự án, phân công công việc với bảng kanban trực quan.</p>
+       </div>
+       <div class="tool-card p-6 rounded-xl hover-lift">
+        <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+         <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+         </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-900 mb-2">Notion</h3>
+        <p class="text-gray-600">Ghi chú, lưu trữ tài liệu, không gian làm việc chung toàn diện.</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- Strategies Section -->
+    <section id="strategies" class="section-content hidden py-16 px-4 sm:px-6 lg:px-8">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12 fade-in">
+       <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Giao tiếp hiệu quả trong môi trường số</h2>
+       <p class="text-lg text-gray-600">Tìm hiểu cách giao tiếp rõ ràng, chuyên nghiệp và hiệu quả trong các nhóm làm việc trực tuyến.</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8">
+       <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover-lift">
+        <div class="flex items-center mb-4">
+         <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+          <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+         </div>
+         <h3 class="text-xl font-semibold text-gray-900">Quản lý thông tin &amp; phản hồi</h3>
+        </div>
+        <p class="text-gray-600">Cách tổ chức thông tin trong nhóm, thiết lập quy trình phản hồi hiệu quả và đảm bảo thông tin được truyền đạt đầy đủ.</p>
+       </div>
+       <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover-lift">
+        <div class="flex items-center mb-4">
+         <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+          <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path>
+          </svg>
+         </div>
+         <h3 class="text-xl font-semibold text-gray-900">Giao tiếp qua văn bản &amp; video</h3>
+        </div>
+        <p class="text-gray-600">Mẹo, nguyên tắc và kỹ năng cần có khi giao tiếp qua email, chat, video call để đảm bảo hiệu quả và chuyên nghiệp.</p>
+       </div>
+       <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover-lift">
+        <div class="flex items-center mb-4">
+         <div class="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center mr-4">
+          <svg class="w-5 h-5 text-yellow-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.464 0L4.35 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+          </svg>
+         </div>
+         <h3 class="text-xl font-semibold text-gray-900">Giải quyết xung đột</h3>
+        </div>
+        <p class="text-gray-600">Cách xử lý bất đồng trong nhóm, kỹ thuật hòa giải và tạo môi trường làm việc tích cực trong không gian số.</p>
+       </div>
+       <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 hover-lift">
+        <div class="flex items-center mb-4">
+         <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+          <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
+          </svg>
+         </div>
+         <h3 class="text-xl font-semibold text-gray-900">Kỹ năng lắng nghe &amp; phản hồi</h3>
+        </div>
+        <p class="text-gray-600">Làm thế nào để trao đổi tích cực, lắng nghe hiệu quả và đưa ra phản hồi xây dựng trong môi trường trực tuyến.</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- Guides Section -->
+    <section id="guides" class="section-content hidden py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12 fade-in">
+       <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Hướng dẫn sử dụng các công cụ hợp tác</h2>
+       <p class="text-lg text-gray-600">Bộ hướng dẫn chi tiết giúp sinh viên làm chủ các nền tảng giao tiếp và quản lý nhóm.</p>
+      </div>
+      <div class="space-y-6">
+       <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover-lift">
+        <div class="flex items-start space-x-4">
+         <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0"><span class="text-blue-600 font-bold">01</span>
+         </div>
+         <div class="flex-1">
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">Cách dùng Google Docs &amp; Drive để làm việc nhóm</h3>
+          <p class="text-gray-600 mb-4">Hướng dẫn chi tiết cách tạo, chia sẻ và cộng tác trên tài liệu Google, quản lý quyền truy cập và theo dõi thay đổi.</p><button class="text-blue-600 font-medium hover:text-blue-700 transition-colors">Xem hướng dẫn →</button>
+         </div>
+        </div>
+       </div>
+       <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover-lift">
+        <div class="flex items-start space-x-4">
+         <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0"><span class="text-green-600 font-bold">02</span>
+         </div>
+         <div class="flex-1">
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">Cách tạo &amp; quản lý kênh nhóm trên Slack</h3>
+          <p class="text-gray-600 mb-4">Thiết lập workspace, tạo kênh chuyên đề, sử dụng bot và tích hợp các ứng dụng khác vào Slack.</p><button class="text-blue-600 font-medium hover:text-blue-700 transition-colors">Xem hướng dẫn →</button>
+         </div>
+        </div>
+       </div>
+       <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover-lift">
+        <div class="flex items-start space-x-4">
+         <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0"><span class="text-purple-600 font-bold">03</span>
+         </div>
+         <div class="flex-1">
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">Cách tổ chức cuộc họp trực tuyến trên Zoom</h3>
+          <p class="text-gray-600 mb-4">Lên lịch họp, sử dụng tính năng chia sẻ màn hình, breakout rooms và ghi âm cuộc họp hiệu quả.</p><button class="text-blue-600 font-medium hover:text-blue-700 transition-colors">Xem hướng dẫn →</button>
+         </div>
+        </div>
+       </div>
+       <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover-lift">
+        <div class="flex items-start space-x-4">
+         <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center flex-shrink-0"><span class="text-orange-600 font-bold">04</span>
+         </div>
+         <div class="flex-1">
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">Cách tạo bảng công việc và phân công nhiệm vụ trong Trello</h3>
+          <p class="text-gray-600 mb-4">Thiết lập board, tạo card, gán thành viên, đặt deadline và theo dõi tiến độ dự án nhóm.</p><button class="text-blue-600 font-medium hover:text-blue-700 transition-colors">Xem hướng dẫn →</button>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Community Section -->
+    <section id="community" class="section-content hidden py-16 px-4 sm:px-6 lg:px-8">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12 fade-in">
+       <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Cộng đồng học tập và hợp tác</h2>
+       <p class="text-lg text-gray-600">Kết nối với sinh viên khác, chia sẻ kinh nghiệm, hỏi đáp và thảo luận về các chiến lược giao tiếp trong môi trường số.</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+       <div class="text-center">
+        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+         <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"></path>
+         </svg>
+        </div>
+        <h3 class="text-lg font-semibold text-gray-900 mb-2">Diễn đàn thảo luận</h3>
+        <p class="text-gray-600 text-sm">Tham gia thảo luận về các chủ đề học tập và công nghệ</p>
+       </div>
+       <div class="text-center">
+        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+         <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+         </svg>
+        </div>
+        <h3 class="text-lg font-semibold text-gray-900 mb-2">Nhóm học tập</h3>
+        <p class="text-gray-600 text-sm">Tìm kiếm và tham gia các nhóm học tập phù hợp</p>
+       </div>
+       <div class="text-center">
+        <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+         <svg class="w-8 h-8 text-yellow-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+         </svg>
+        </div>
+        <h3 class="text-lg font-semibold text-gray-900 mb-2">Câu hỏi thường gặp</h3>
+        <p class="text-gray-600 text-sm">Tìm câu trả lời cho các thắc mắc phổ biến</p>
+       </div>
+       <div class="text-center">
+        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+         <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+         </svg>
+        </div>
+        <h3 class="text-lg font-semibold text-gray-900 mb-2">Hỗ trợ</h3>
+        <p class="text-gray-600 text-sm">Nhận hỗ trợ kỹ thuật và học thuật từ cộng đồng</p>
+       </div>
+      </div><!-- Community Guidelines -->
+      <div class="bg-blue-50 p-8 rounded-xl border border-blue-200">
+       <h3 class="text-xl font-semibold text-gray-900 mb-4">Nguyên tắc cộng đồng</h3>
+       <div class="grid md:grid-cols-2 gap-6">
+        <div>
+         <h4 class="font-medium text-gray-900 mb-2">Tôn trọng bản quyền</h4>
+         <p class="text-gray-600 text-sm">Chỉ chia sẻ nội dung có nguồn gốc rõ ràng và tuân thủ các quy định về bản quyền.</p>
+        </div>
+        <div>
+         <h4 class="font-medium text-gray-900 mb-2">Giao tiếp tích cực</h4>
+         <p class="text-gray-600 text-sm">Duy trì thái độ tôn trọng, xây dựng trong mọi cuộc thảo luận.</p>
+        </div>
+        <div>
+         <h4 class="font-medium text-gray-900 mb-2">Chia sẻ kiến thức</h4>
+         <p class="text-gray-600 text-sm">Sẵn sàng chia sẻ kinh nghiệm và học hỏi từ những người khác.</p>
+        </div>
+        <div>
+         <h4 class="font-medium text-gray-900 mb-2">Trích dẫn nguồn</h4>
+         <p class="text-gray-600 text-sm">Luôn ghi rõ nguồn tài liệu khi chia sẻ thông tin.</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </main><!-- Footer -->
+   <footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid md:grid-cols-3 gap-8">
+      <div>
+       <div class="flex items-center space-x-3 mb-4">
+        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+         <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+         </svg>
+        </div>
+        <h3 class="text-lg font-semibold">Nền tảng Sinh viên</h3>
+       </div>
+       <p class="text-gray-400 text-sm">Nền tảng giao tiếp và hợp tác số dành cho sinh viên, hỗ trợ học tập và làm việc nhóm hiệu quả.</p>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4">Liên kết nhanh</h4>
+       <ul class="space-y-2 text-sm">
+        <li><a href="#tools" class="text-gray-400 hover:text-white transition-colors">Công cụ hợp tác</a></li>
+        <li><a href="#strategies" class="text-gray-400 hover:text-white transition-colors">Chiến lược giao tiếp</a></li>
+        <li><a href="#guides" class="text-gray-400 hover:text-white transition-colors">Hướng dẫn sử dụng</a></li>
+        <li><a href="#community" class="text-gray-400 hover:text-white transition-colors">Cộng đồng</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4">Tài nguyên</h4>
+       <ul class="space-y-2 text-sm text-gray-400">
+        <li>Tài liệu mở (Creative Commons)</li>
+        <li>OER Commons</li>
+        <li>Pixabay / Pexels / Unsplash</li>
+        <li>Tài liệu tham khảo học thuật</li>
+       </ul>
+      </div>
+     </div>
+     <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+      <p id="copyright-text" class="text-gray-400 text-sm">© 2024 Nền tảng giao tiếp và hợp tác số dành cho sinh viên. Tất cả tài nguyên được sử dụng tuân thủ bản quyền và giấy phép mở.</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+        // Configuration object
+        const defaultConfig = {
+            main_title: "Chào mừng đến với Nền tảng giao tiếp và hợp tác số dành cho sinh viên",
+            main_description: "Khám phá các công cụ và chiến lược giúp bạn giao tiếp và làm việc nhóm hiệu quả trong môi trường học tập và công việc trực tuyến.",
+            copyright_text: "© 2024 Nền tảng giao tiếp và hợp tác số dành cho sinh viên. Tất cả tài nguyên được sử dụng tuân thủ bản quyền và giấy phép mở."
+        };
+
+        // Navigation functionality
+        function scrollToSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show target section
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            // Update navigation active state
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active', 'text-blue-600');
+                link.classList.add('text-gray-700');
+            });
+            
+            // Set active link
+            const activeLink = document.querySelector(`a[href="#${sectionId}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active', 'text-blue-600');
+                activeLink.classList.remove('text-gray-700');
+            }
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Navigation click handlers
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const sectionId = this.getAttribute('href').substring(1);
+                scrollToSection(sectionId);
+                
+                // Hide mobile menu
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Element SDK implementation
+        async function onConfigChange(config) {
+            const mainTitle = config.main_title || defaultConfig.main_title;
+            const mainDescription = config.main_description || defaultConfig.main_description;
+            const copyrightText = config.copyright_text || defaultConfig.copyright_text;
+
+            // Update main title
+            const titleElement = document.getElementById('main-title');
+            if (titleElement) {
+                titleElement.textContent = mainTitle;
+            }
+
+            // Update main description
+            const descriptionElement = document.getElementById('main-description');
+            if (descriptionElement) {
+                descriptionElement.textContent = mainDescription;
+            }
+
+            // Update copyright text
+            const copyrightElement = document.getElementById('copyright-text');
+            if (copyrightElement) {
+                copyrightElement.textContent = copyrightText;
+            }
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["main_title", config.main_title || defaultConfig.main_title],
+                ["main_description", config.main_description || defaultConfig.main_description],
+                ["copyright_text", config.copyright_text || defaultConfig.copyright_text]
+            ]);
+        }
+
+        // Initialize Element SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig: defaultConfig,
+                onConfigChange: onConfigChange,
+                mapToCapabilities: mapToCapabilities,
+                mapToEditPanelValues: mapToEditPanelValues
+            });
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show home section by default
+            scrollToSection('home');
+            
+            // Add fade-in animation to elements
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            });
+
+            document.querySelectorAll('.hover-lift').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a0006ebd045fd93',t:'MTc2MzM5MDg4Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
